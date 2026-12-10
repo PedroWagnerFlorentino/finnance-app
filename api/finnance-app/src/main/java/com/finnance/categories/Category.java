@@ -1,4 +1,4 @@
-package com.finnance.category;
+package com.finnance.categories;
 
 
 import com.finnance.common.TransactionType;
