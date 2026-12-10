@@ -1,4 +1,4 @@
-package com.finnance.category;
+package com.finnance.categories;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
