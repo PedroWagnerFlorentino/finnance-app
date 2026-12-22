@@ -6,12 +6,15 @@ describe("NavBar", () => {
     render(<NavBar />);
 
     expect(
-      screen.getByRole("navigation", { name: /main navigation/i })
+      screen.getByRole("navigation", { name: /main navigation/i }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /home/i })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: /home/i })).toHaveAttribute(
+      "href",
+      "/",
+    );
     expect(screen.getByRole("link", { name: /dashboard/i })).toHaveAttribute(
       "href",
-      "/Dashboard"
+      "/Dashboard",
     );
   });
 
