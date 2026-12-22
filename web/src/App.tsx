@@ -1,7 +1,10 @@
 import "./App.css";
+import NavBar from "./components/NavBar";
 
 function App() {
-  return <h1 className="text-3xl font-bold underline">Que baita cu</h1>;
+  return (
+    <NavBar />
+  )
 }
 
 export default App;
