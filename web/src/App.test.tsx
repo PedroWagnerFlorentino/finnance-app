@@ -11,8 +11,12 @@ describe("NavBar", () => {
     const mainNav = getMainNav();
 
     expect(mainNav).toBeInTheDocument();
-    expect(within(mainNav).getByRole("link", { name: /home/i })).toHaveAttribute("href", "/");
-    expect(within(mainNav).getByRole("link", { name: /dashboard/i })).toHaveAttribute("href", "/Dashboard");
+    expect(
+      within(mainNav).getByRole("link", { name: /home/i }),
+    ).toHaveAttribute("href", "/");
+    expect(
+      within(mainNav).getByRole("link", { name: /dashboard/i }),
+    ).toHaveAttribute("href", "/Dashboard");
   });
 
   it("starts expanded, showing the link labels", () => {
