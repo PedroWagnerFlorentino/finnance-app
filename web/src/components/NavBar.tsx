@@ -46,9 +46,8 @@ function NavBar() {
       <div
         aria-hidden
         onClick={closeMenu}
-        className={`fixed inset-0 z-40 bg-ink/30 backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none md:hidden ${
-          isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"
-        }`}
+        className={`fixed inset-0 z-40 bg-ink/30 backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none md:hidden ${isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
       />
 
       <aside
@@ -104,6 +103,8 @@ function NavBar() {
         <button
           type="button"
           onClick={toggleSidebar}
+          aria-label={isExpanded ? "Recolher menu" : "Expandir menu"}
+          aria-expanded={isExpanded}
           className="hidden md:flex size-15 items-center justify-center rounded-control text-ink-foreground/80 bg-white/10 transition-colors hover:bg-white/15 hover:text-ink-foreground
             focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent border-2 border-white/5 mt-auto"
         >
