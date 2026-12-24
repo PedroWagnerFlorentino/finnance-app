@@ -1,1 +1,64 @@
 @import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/bricolage-grotesque";
+
+@theme {
+  --color-ink: #0e2240;
+  --color-ink-foreground: #ffffff;
+  --color-ink-muted: #a9bcd6;
+  --color-primary: #1f4a7a;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #4f86c6;
+  --color-tint: #dce8f6;
+
+  --color-background: #edf2f8;
+  --color-surface: #ffffff;
+  --color-border: #d3ddea;
+  --color-text: #13233b;
+  --color-muted: #5a6b84;
+
+  --color-income: #1c7c54;
+  --color-expense: #b83a33;
+  --color-coin: #e3a23b;
+
+  /* the featured card: each theme decides how it looks */
+  --color-spotlight: #dce8f6;
+  --color-spotlight-foreground: #13233b;
+  --color-spotlight-muted: #1f4a7a;
+
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+  --shadow-card:
+    0 1px 2px rgb(14 34 64 / 0.06), 0 8px 24px rgb(14 34 64 / 0.06);
+
+  --animate-float: float 8s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+  }
+}
+
+/* future theme: only the tokens change */
+[data-theme="green"] {
+  --color-ink: #15391f;
+  --color-primary: #2d6a3e;
+  --color-accent: #5fae5a;
+  --color-tint: #ddefd8;
+  --color-background: #f1f6ee;
+}

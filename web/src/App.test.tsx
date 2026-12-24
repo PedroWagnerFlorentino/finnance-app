@@ -1,44 +1,44 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, within } from "@testing-library/react";
 import NavBar from "./components/NavBar";
+
+function getMainNav() {
+  return screen.getByRole("navigation", { name: /main navigation/i });
+}
 
 describe("NavBar", () => {
   it("renders the main navigation with its links", () => {
     render(<NavBar />);
+    const mainNav = getMainNav();
 
+    expect(mainNav).toBeInTheDocument();
     expect(
-      screen.getByRole("navigation", { name: /main navigation/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /home/i })).toHaveAttribute(
-      "href",
-      "/",
-    );
-    expect(screen.getByRole("link", { name: /dashboard/i })).toHaveAttribute(
-      "href",
-      "/Dashboard",
-    );
+      within(mainNav).getByRole("link", { name: /home/i }),
+    ).toHaveAttribute("href", "/");
+    expect(
+      within(mainNav).getByRole("link", { name: /dashboard/i }),
+    ).toHaveAttribute("href", "/Dashboard");
   });
 
   it("starts expanded, showing the link labels", () => {
     render(<NavBar />);
 
-    expect(screen.getByText("Home")).not.toHaveClass("hidden");
+    expect(within(getMainNav()).getByText("Home")).not.toHaveClass("md:hidden");
   });
 
-  it("hides the labels when the toggle button is clicked", () => {
+  it("hides the labels on desktop when the collapse button is clicked", () => {
     render(<NavBar />);
 
-    fireEvent.click(screen.getByRole("button"));
+    fireEvent.click(screen.getByRole("button", { name: /recolher menu/i }));
 
-    expect(screen.getByText("Home")).toHaveClass("hidden");
+    expect(within(getMainNav()).getByText("Home")).toHaveClass("md:hidden");
   });
 
   it("shows the labels again on a second click", () => {
     render(<NavBar />);
-    const button = screen.getByRole("button");
 
-    fireEvent.click(button);
-    fireEvent.click(button);
+    fireEvent.click(screen.getByRole("button", { name: /recolher menu/i }));
+    fireEvent.click(screen.getByRole("button", { name: /expandir menu/i }));
 
-    expect(screen.getByText("Home")).not.toHaveClass("hidden");
+    expect(within(getMainNav()).getByText("Home")).not.toHaveClass("md:hidden");
   });
 });
